@@ -8,6 +8,7 @@
 #import "CRToastConfig.h"
 #import "CRToastView.h"
 #import "CRToastLayoutHelpers.h"
+#import "UIApplication+ActiveWindow.h"
 
 NSString *NSStringFromCRToastInteractionType(CRToastInteractionType interactionType) {
     switch (interactionType) {
@@ -278,7 +279,7 @@ static UIViewContentMode             kCRImageContentModeDefault             = UI
 static CRToastAccessoryViewAlignment kCRImageAlignmentDefault               = CRToastAccessoryViewAlignmentLeft;
 static UIColor  *                    kCRImageTintDefault                    = nil;
 static BOOL                          kCRShowActivityIndicatorDefault        = NO;
-static UIActivityIndicatorViewStyle  kCRActivityIndicatorViewStyleDefault   = UIActivityIndicatorViewStyleWhite;
+static UIActivityIndicatorViewStyle  kCRActivityIndicatorViewStyleDefault   = UIActivityIndicatorViewStyleMedium;
 static CRToastAccessoryViewAlignment kCRActivityIndicatorAlignmentDefault   = CRToastAccessoryViewAlignmentLeft;
 
 static NSArray  *                    kCRInteractionResponders               = nil;
@@ -299,14 +300,14 @@ static NSDictionary *                kCRToastKeyClassMap                    = ni
 @implementation CRToast
 
 + (void)initialize {
-    if (self == [CRToast class]) {
-        kCRFontDefault = [UIFont systemFontOfSize:12];
-        kCRTextColorDefault = [UIColor whiteColor];
-        kCRTextShadowOffsetDefault = CGSizeZero;
-        kCRSubtitleFontDefault = [UIFont systemFontOfSize:12];
-        kCRSubtitleTextColorDefault = [UIColor whiteColor];
-        kCRSubtitleTextShadowOffsetDefault = CGSizeZero;
-        kCRBackgroundColorDefault = [[UIApplication sharedApplication] delegate].window.tintColor ?: [UIColor redColor];
+  if (self == [CRToast class]) {
+    kCRFontDefault = [UIFont systemFontOfSize:12];
+    kCRTextColorDefault = [UIColor whiteColor];
+    kCRTextShadowOffsetDefault = CGSizeZero;
+    kCRSubtitleFontDefault = [UIFont systemFontOfSize:12];
+    kCRSubtitleTextColorDefault = [UIColor whiteColor];
+    kCRSubtitleTextShadowOffsetDefault = CGSizeZero;
+    kCRBackgroundColorDefault = UIApplication.sharedApplication.hb_activeWindow.tintColor ?: [UIColor redColor];
         kCRInteractionResponders = @[];
         
         kCRToastKeyClassMap = @{kCRToastNotificationTypeKey                 : NSStringFromClass([@(kCRNotificationTypeDefault) class]),
